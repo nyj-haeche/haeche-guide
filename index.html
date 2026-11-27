@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>건축물 해체신고 가이드</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="남양주시 진건·퇴계원행정복지센터 도시건축과에서 시범운영 중인 건축물 해체신고 안내 서비스입니다. 해체신고·허가 대상 확인과 제출서류 준비를 휴대폰으로 안내합니다.">
+<meta name="description" content="경기도 남양주시에서 시범운영 중인 건축물 해체신고 안내 서비스입니다. 해체신고·허가 대상 확인과 제출서류 준비를 휴대폰으로 안내합니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
@@ -675,6 +675,14 @@ a.proto-chip { text-decoration: none; }
 .rs-chip { white-space: nowrap; line-height: 1.5; padding: 1px 9px; }
 .rs-chip-pro { border-color: #b3261e; color: #b3261e; margin-left: 4px; }
 
+/* AI 상담: AI 없이 찾아보기(대체 경로)와 오류 가능성 안내 — 공공 AI 서비스 UI/UX 가이드라인 참고(2026-11-27) */
+.ask-alt { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.ask-alt strong { flex: 0 0 100%; font-size: .86rem; }
+.ask-alt a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; font-size: .9rem; font-weight: 600; text-decoration: none; color: inherit; }
+.ask-alt a:hover { border-color: var(--accent); }
+.ask-caution { margin: 8px 0 0; color: var(--warn-ink); }
+.ask-caution .ai-mark, .ask-mode .ai-mark { margin-right: 6px; vertical-align: 1px; }
+
 </style>
 <style>
 @media print {
@@ -709,7 +717,7 @@ details > *:not(summary) { display: block !important; }
       <img class="topbar-logo" src="data:image/png;base64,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" alt="" width="50" height="16">
       <span class="topbar-text">
         <span class="topbar-name"><b class="city">건축물</b><span class="topbar-div" aria-hidden="true"></span>해체신고 가이드</span>
-        <span class="topbar-sub" id="topbarSub">진건·퇴계원행정복지센터 도시건축과</span>
+        <span class="topbar-sub" id="topbarSub">경기도 남양주시</span>
       </span>
     </a>
     <a class="proto-chip" id="protoChip" href="#home" data-pilot-link title="시범운영 안내 보기">시범운영</a>
@@ -967,20 +975,21 @@ HC.config = {
   // ── 시범운영 안내(공식 시범운영 부서·범위). 문구를 바꿀 때는 이곳만 고치면 첫 화면·결과·바닥글에 함께 반영됩니다.
   // ※ 2026. 11. 16.은 적극행정 경진대회 출품 예정일이며 시범운영 종료일이 아닙니다(종료일 표시 기능 없음).
   pilot: {
-    dept: '진건⁠·⁠퇴계원행정복지센터 도시건축과',
+    dept: '경기도 남양주시',
     notice: [
-      '본 서비스는 남양주시 진건⁠·⁠퇴계원행정복지센터 도시건축과에서 시범운영 중인 건축물 해체신고 안내 서비스입니다.',
-      '현재 시범운영 범위는 해당 부서로 한정되며, 남양주시 전체 또는 경기도 전체에서 공식 운영하는 서비스가 아닙니다.',
+      '본 서비스는 경기도 남양주시에서 시범운영 중인 건축물 해체신고 안내 서비스입니다.',
       '본 서비스에서 제공하는 정보는 일반적인 행정절차의 이해를 돕기 위한 참고자료이며, 개별 사안의 최종적인 법적 판단이나 관할 행정기관의 처분을 대체하지 않습니다.'
     ],
-    short: '진건⁠·⁠퇴계원행정복지센터 도시건축과 시범운영 서비스입니다. 참고용 안내이며, 최종 판단은 관할 행정기관이 합니다.'
+    short: '경기도 남양주시 시범운영 서비스입니다. 참고용 안내이며, 최종 판단은 관할 행정기관이 합니다.'
   },
 
   office: {
-    org: '남양주시 진건⁠·⁠퇴계원행정복지센터',
-    dept: '도시건축과 건축팀',
-    location: '청사 3층',
-    phone: '031-590-5859',
+    // 2026-11-27 담당자 요청: 화면에는 「경기도 남양주시」까지만 표시합니다. 부서·위치·전화번호를 다시 넣으면 화면에 나타납니다(비워 두면 표시 안 함).
+    org: '경기도 남양주시',
+    dept: '',
+    location: '',
+    phone: '',
+    guide: '건축물이 있는 곳의 읍·면·동 행정복지센터 또는 시청 건축 담당부서',
     hours: '' // 민원 응대 시간을 확정하면 입력(예: '평일 09:00~18:00'). 비워 두면 화면에 표시하지 않음
   },
 
@@ -1034,7 +1043,7 @@ HC.config = {
 
   // 남양주시 관할별 해체신고 담당부서(직통번호)
   // 남양주시청 누리집 '직원업무안내'에서 확인한 내용을 아래 형식으로 넣으면 문의 화면에 표가 나타납니다(비어 있으면 표시 안 함).
-  // 예) { area: '진건읍·퇴계원읍', dept: '진건⁠·⁠퇴계원행정복지센터 도시건축과 건축팀', duty: '건축물 해체신고·멸실', phone: '031-000-0000' }
+  // 예) { area: '○○읍·○○동', dept: '○○행정복지센터 ○○과 ○○팀', duty: '건축물 해체신고·멸실', phone: '031-000-0000' }
   deptContacts: [],
 
   // 해체계획서 표준서식(국토안전관리원 기술자료실, 2024. 12. 17. 게시 「건축물 해체계획서 작성 및 검토 매뉴얼」 첨부)
@@ -1143,7 +1152,7 @@ HC.procedures = [
   },
   {
     no: 8, title: '신청서 제출', kind: 'citizen',
-    what: '건축물생애이력관리시스템(온라인) 또는 진건⁠·⁠퇴계원행정복지센터 도시건축과 건축팀(방문)에 신청합니다.',
+    what: '건축물생애이력관리시스템(온라인) 또는 건축물이 있는 곳의 담당부서(방문)에 신청합니다.',
     why: '이 서비스는 안내만 하며, 실제 신청은 공식 경로로만 가능합니다.',
     help: '온라인 신청이 어려우면 담당부서에 문의하세요.',
     prepare: ['준비한 서류 일체'],
@@ -1268,7 +1277,7 @@ HC.documents = [
     id: 'expert', category: 'B', needsCheck: true,
     name: '해체계획서 검토확인서(건축사·기술사)',
     why: '해체계획서를 자격 있는 전문가가 작성하거나 검토했다는 것을 확인하는 서류입니다. 해체계획서에 전문가의 서명날인이 함께 있어야 합니다.',
-    how: '해체계획서를 맡긴 건축사(또는 기술사)에게 검토확인서 작성과 서명날인을 요청하세요. 진건·퇴계원행정복지센터 건축팀은 신청 시 검토확인서를 함께 받고 있습니다.',
+    how: '해체계획서를 맡긴 건축사(또는 기술사)에게 검토확인서 작성과 서명날인을 요청하세요. 담당부서는 신청 시 검토확인서를 함께 받고 있습니다.',
     law: '건축물관리법 제30조제4항·제5항(해체계획서 작성·검토자), 검토확인서 양식은 담당부서 확인',
     links: [{ name: '전문가 찾는 공식 경로 보기', url: '#architect', internal: true }],
     when: {}
@@ -1669,7 +1678,7 @@ HC.legalData = {
     source: 'https://www.gov.kr',
     status: '재검증 필요',
     history: [
-      { date: '2026-10-29', note: '진건읍 운영정보로 등록. 공식 민원사무편람 대조 필요.' }
+      { date: '2026-10-29', note: '운영정보로 등록. 공식 민원사무편람 대조 필요.' }
     ]
   },
   'ADMIN-FEE': {
@@ -1683,7 +1692,7 @@ HC.legalData = {
     source: 'https://www.gov.kr',
     status: '재검증 필요',
     history: [
-      { date: '2026-10-29', note: '진건읍 운영정보로 등록. 공식 민원사무편람 대조 필요.' }
+      { date: '2026-10-29', note: '운영정보로 등록. 공식 민원사무편람 대조 필요.' }
     ]
   },
 
@@ -1964,7 +1973,7 @@ HC.diagnosis = (function () {
         ['order', '위반건축물: 시정명령을 받아 철거해요'], ['penalty', '위반건축물: 이행강제금이 부과되어 위법사항을 없애려고 해요'],
         ['unknown', '위반건축물인지 잘 모르겠어요']] },
     { key: 'location', type: 'choice', q: '건물은 어디에 있나요?', help: '상세 주소는 입력하지 않습니다.',
-      options: [['jingeon', '남양주시 진건읍·퇴계원읍'], ['nyj-other', '남양주시 다른 읍·면·동'], ['outside', '남양주시 외 지역']] }
+      options: [['jingeon', '경기도 남양주시'], ['outside', '남양주시 외 지역']] }
   ];
 
   var TYPE_NOTES = {
@@ -2131,7 +2140,7 @@ HC.diagnosis = (function () {
     html += '<div class="verdict r-' + r.result.code + '"><p class="k">자가진단 결과</p><p class="v" id="verdictLabel">' + e(r.result.label) + '</p><p>' + e(expl) + '</p></div>';
 
     if (input.location !== 'jingeon') {
-      html += '<div class="note note-warn"><strong>관할 안내</strong><p>진건읍 및 퇴계원읍 외 지역의 건물은 해당 지역 담당부서에 문의하세요. 조례 기준이 다를 수 있습니다.</p></div>';
+      html += '<div class="note note-warn"><strong>관할 안내</strong><p>남양주시 외 지역의 건물은 해당 지역 담당부서에 문의하세요. 조례 기준이 다를 수 있습니다.</p></div>';
     }
 
     html += '<section class="sec"><h2>담당부서에 확인할 사항</h2><div class="sec-body"><ol class="todo">' +
@@ -2190,7 +2199,7 @@ HC.diagnosis = (function () {
       lines.push('', '입력한 값');
       r.criteria.forEach(function (c) { lines.push('- ' + c.label + ': ' + c.inputText + ' (기준 ' + c.standardText + ')'); });
     }
-    lines.push('', '문의: ' + HC.config.office.org.replace(/\u2060/g, '') + ' ' + HC.config.office.dept + ' ' + HC.config.office.phone,
+    lines.push('', '문의: ' + HC.ui.officeLine(),
       '※ 미리 살펴보기 위한 참고용 안내이며, 최종 판단은 담당부서에서 합니다.');
     if (!HC.config.officialApproved && HC.config.pilot) lines.push('※ ' + HC.config.pilot.short.replace(/\u2060/g, ''));
     return lines.join('\n');
@@ -2377,7 +2386,7 @@ HC.checklist = (function () {
       g.forEach(function (d) { lines.push((state.done[d.id] ? '[v] ' : '[ ] ') + d.name); });
       lines.push('');
     });
-    lines.push('문의: ' + HC.config.office.org.replace(/\u2060/g, '') + ' ' + HC.config.office.dept + ' ' + HC.config.office.phone);
+    lines.push('문의: ' + HC.ui.officeLine());
     if (!HC.config.officialApproved && HC.config.pilot) lines.push('※ ' + HC.config.pilot.short.replace(/\u2060/g, ''));
     return lines.join('\n');
   }
@@ -2723,9 +2732,12 @@ HC.ask = (function () {
     root.setAttribute('data-ready', '1');
     var e = HC.ui.esc;
     root.innerHTML =
+      '<nav class="ask-alt" aria-label="AI 없이 찾아보기"><strong>AI 없이 찾아보기</strong>' +
+        '<a href="#faq">자주 묻는 질문</a><a href="#checklist">제출서류</a><a href="#procedure">신청 절차</a><a href="#contact">담당부서 문의</a></nav>' +
       '<form id="askForm" class="ask-form" autocomplete="off">' +
         '<label for="askInput" class="ask-label">궁금한 점을 적어 주세요</label>' +
         '<textarea id="askInput" rows="3" maxlength="' + (MAX_LEN + 200) + '" placeholder="예) 위반건축물도 해체신고를 해야 하나요?"></textarea>' +
+        '<p class="small ask-caution"><span class="ai-mark" aria-hidden="true">AI</span>AI 상담은 틀리거나 빠뜨릴 수 있습니다. 중요한 내용은 함께 표시되는 근거 자료와 담당부서에서 꼭 확인하세요.</p>' +
         '<p class="small muted">개인정보(주민등록번호·전화번호 등)는 입력하지 마세요. 입력한 내용은 저장되지 않습니다.</p>' +
         '<button class="btn btn-primary btn-block" type="submit" id="askBtn">물어보기</button>' +
       '</form>' +
@@ -2782,14 +2794,14 @@ HC.ask = (function () {
     if (r.status === 'blocked') return '<div class="note note-warn"><strong>답변할 수 없는 요청입니다</strong><p>건축물 해체신고와 관련된 질문만 답할 수 있습니다. 안내 규칙을 바꾸거나 무시하라는 요청은 처리하지 않습니다.</p></div>';
     if (r.status === 'nodata') {
       return (notes ? '<ul class="ask-notes">' + notes + '</ul>' : '') +
-        '<div class="note note-warn"><strong>안내 자료에서 찾지 못했습니다</strong><p>정확하지 않은 답을 드리지 않기 위해 답변을 보류합니다. 담당부서(' + e(HC.config.office.phone) + ')에 문의하시거나 질문을 바꿔 보세요.</p></div>';
+        '<div class="note note-warn"><strong>안내 자료에서 찾지 못했습니다</strong><p>정확하지 않은 답을 드리지 않기 위해 답변을 보류합니다. 질문을 바꿔 보시거나 아래 「AI 없이 찾아보기」를 이용해 주세요. 그래도 풀리지 않으면 <a href="#contact">담당부서 문의 안내</a>를 확인하세요.</p></div>';
     }
     var a = r.answer;
     html += (notes ? '<ul class="ask-notes">' + notes + '</ul>' : '');
     html += '<section class="ask-ans" tabindex="-1" aria-label="답변"><p class="ask-mode">' +
-      (a.mode === 'llm' ? 'AI 모델(' + e(a.model) + ')이 아래 근거만으로 정리한 답변' : '안내자료에서 찾은 답변(AI가 새로 지어낸 문장이 아님)') + '</p>' +
+      (a.mode === 'llm' ? '<span class="ai-mark" aria-hidden="true">AI</span> AI가 만든 답변 · AI 모델(' + e(a.model) + ')이 아래 근거만으로 정리한 답변' : '안내자료 원문 · 안내자료에서 찾은 답변(AI가 새로 지어낸 문장이 아님)') + '</p>' +
       '<p class="ask-text">' + e(a.text).replace(/\[(\d)\]/g, '<sup>[$1]</sup>') + '</p>' +
-      '<p class="small muted">참고용 안내입니다. 신고 수리·허가 등 최종 판단은 관할 행정기관이 합니다.</p></section>';
+      '<p class="small muted">참고용 안내입니다. 신고 수리·허가 등 최종 판단은 관할 행정기관이 합니다. 답변이 잘못되었다면 <a href="#ai">오류를 알리는 방법</a>을 확인하세요.</p></section>';
     html += '<h3 class="ask-h">근거 자료</h3><ol class="ask-src">' + r.hits.map(function (h, i) {
       var c = h.chunk;
       var links = '<a href="' + e(c.href) + '">이 페이지에서 보기</a>' + (c.links || []).map(function (l) {
@@ -3091,7 +3103,7 @@ HC.restorationData = {
 window.HC = window.HC || {};
 HC.njData = {
   verifiedAt: '2026-11-17',
-  intro: '진건읍 현장 상담에서 자주 묻는 상황을 가상의 그림으로 옮겼습니다. 실제 건물이 아니며 통계 자료도 아닙니다.',
+  intro: '남양주시 현장 상담에서 자주 묻는 상황을 가상의 그림으로 옮겼습니다. 실제 건물이 아니며 통계 자료도 아닙니다.',
   disclaimer: '교육용 가상 그림입니다. 위반 여부, 원상복구 범위, 해체 신고·허가 필요 여부를 정하는 자료가 아닙니다.',
   states: [['before', '변경 전 가상 예시', '변경 전'], ['changed', '지금 쓰는 모습·덧붙인 구조 예시', '지금 모습'], ['restored', '정비 후 가상 예시', '정비 후']],   // [그림 이름, 그림 아래 설명, 단추 글자]
   // 첫 화면의 세 갈래
@@ -3640,6 +3652,11 @@ var HC = window.HC = window.HC || {};
 
 /* ── 공통 도구 ───────────────────────────────────────────── */
 HC.ui = {
+  /** 기관 표시 한 줄(부서·전화번호는 data/contacts.js 에 값이 있을 때만 붙습니다) */
+  officeLine: function () {
+    var o = HC.config.office;
+    return [o.org, o.dept, o.phone].filter(Boolean).join(' ').replace(/\u2060/g, '') + (o.phone ? '' : ' (' + o.guide + ')');
+  },
   /** 누르면 전화 앱이 열리는 번호(문의 번호는 data/contacts.js 한 곳에서 관리) */
   tel: function (phone) {
     var e = HC.ui.esc;
@@ -3713,7 +3730,7 @@ HC.homeMenu = [
   { href: '#estimate', icon: 'won', title: '철거공사 견적 준비', desc: '견적서에서 확인할 항목', upcoming: true },
   { href: '#faq', icon: 'help', title: '자주 묻는 질문', desc: '민원인이 많이 묻는 16가지' },
   { href: '#ask', icon: 'help', title: 'AI 상담(근거 기반)', desc: '궁금한 점을 물으면 안내자료의 근거와 함께 답변' },
-  { href: '#contact', icon: 'phone', title: '담당부서 문의', desc: '진건⁠·⁠퇴계원행정복지센터 도시건축과 건축팀' }
+  { href: '#contact', icon: 'phone', title: '담당부서 문의', desc: '경기도 남양주시 · 문의·신청 경로 안내' }
 ];
 
 function rowLink(m) {
@@ -3732,7 +3749,7 @@ function renderHome() {
   document.getElementById('homeContact').innerHTML =
     '<div class="note note-warn"><strong>위반건축물을 철거하나요?</strong><p>위반건축물도 일반 건축물과 같이 해체허가·신고 절차를 거칩니다. 절차·제출서류·자주 묻는 질문에서 <span class="cond-chip">위반건축물인 경우</span> 표시가 붙은 내용을 함께 확인하세요.</p></div>' +
     '<div class="note"><strong>궁금한 점은 담당부서에 물어보세요</strong>' +
-    '<p>' + e(c.office.org.replace(/^남양주시\s*/, '') + ' ' + c.office.dept) + ' · ' + HC.ui.tel(c.office.phone) + '</p></div>';
+    '<p>' + e(c.office.org) + (c.office.phone ? ' ' + e(c.office.dept) + ' · ' + HC.ui.tel(c.office.phone) : ' · ' + e(c.office.guide) + '에 문의하세요. <a href="#contact">문의·신청 경로 보기</a>') + '</p></div>';
   // 시범운영 안내(문구는 data/contacts.js 의 pilot 에서 관리)
   if (!c.officialApproved && c.pilot) {
     document.getElementById('pilotNotice').innerHTML =
@@ -3752,7 +3769,7 @@ function renderProcedure() {
   document.getElementById('applyInfo').innerHTML =
     '<div class="panel panel-plain"><h2 class="list-title">신청하는 곳</h2><dl class="kv">' +
     '<dt>온라인</dt><dd>' + HC.ui.link(blcm.url, blcm.name) + '</dd>' +
-    '<dt>방문</dt><dd>' + e(c.office.org.replace(/^남양주시\s*/, '') + ' ' + c.office.dept) + ' (' + e(c.office.location) + ')</dd>' +
+    '<dt>방문</dt><dd>' + e(c.office.dept ? c.office.org + ' ' + c.office.dept + (c.office.location ? ' (' + c.office.location + ')' : '') : c.office.guide) + '</dd>' +
     '<dt>처리기간</dt><dd>' + e(c.application.period) + ' ' + HC.ui.statusBadge(HC.legalData['ADMIN-PERIOD'].status) + '</dd>' +
     '<dt>수수료</dt><dd>행정 수수료 ' + e(c.application.fee) + ' ' + HC.ui.statusBadge(HC.legalData['ADMIN-FEE'].status) + '</dd>' +
     '<dt>신청 서식</dt><dd>' + HC.ui.link(HC.forms.demolition.url, HC.forms.demolition.name + ' [' + HC.forms.demolition.no + ']') + '</dd>' +
@@ -3842,21 +3859,23 @@ function renderFaq(keyword) {
 /* ── 담당부서 문의 ───────────────────────────────────────── */
 function renderContact() {
   var e = HC.ui.esc, c = HC.config, o = c.office;
+  var nyjLink = c.links.filter(function (l) { return l.id === 'nyj'; })[0], blcmLink = c.links.filter(function (l) { return l.id === 'blcm'; })[0];
   document.getElementById('contactBody').innerHTML =
     '<div class="call-card">' +
-    '<p class="dept">' + e(o.org) + ' ' + e(o.dept) + '</p>' +
-    '<p class="tel-num" id="telNum">' + e(o.phone) + '</p>' +
-    '<div class="call-btns">' +
-    '<a class="btn btn-primary" href="tel:' + e(o.phone.replace(/-/g, '')) + '">전화 걸기</a>' +
-    '<button type="button" class="btn btn-ghost" id="telCopy">번호 복사</button>' +
+    '<p class="dept">' + e(o.org) + (o.dept ? ' ' + e(o.dept) : '') + '</p>' +
+    (o.phone ?
+      '<p class="tel-num" id="telNum">' + e(o.phone) + '</p>' +
+      '<div class="call-btns"><a class="btn btn-primary" href="tel:' + e(o.phone.replace(/-/g, '')) + '">전화 걸기</a>' +
+      '<button type="button" class="btn btn-ghost" id="telCopy">번호 복사</button></div>' +
+      '<p class="copy-msg" id="telCopyMsg" role="status"></p>'
+      :
+      '<p>건축물 해체 허가·신고에 관한 문의는 <strong>' + e(o.guide) + '</strong>에 하시면 됩니다. 부서와 연락처는 남양주시청 누리집에서 확인할 수 있습니다.</p>' +
+      '<div class="call-btns"><a class="btn btn-primary" href="' + e(nyjLink.url) + '" target="_blank" rel="noopener noreferrer">남양주시청 누리집 열기<span class="sr-only"> (새 창)</span></a>' +
+      '<a class="btn btn-ghost" href="' + e(blcmLink.url) + '" target="_blank" rel="noopener noreferrer">온라인 신청(건축물생애이력관리시스템)<span class="sr-only"> (새 창)</span></a></div>') +
+    (o.location || o.hours ? '<dl class="kv">' + (o.location ? '<dt>위치</dt><dd>' + e(o.location) + '</dd>' : '') + (o.hours ? '<dt>응대 시간</dt><dd>' + e(o.hours) + '</dd>' : '') + '</dl>' : '') +
     '</div>' +
-    '<p class="copy-msg" id="telCopyMsg" role="status"></p>' +
-    '<p class="small muted">전화 걸기가 되지 않으면 번호를 복사해 전화 앱에 붙여 넣으세요.</p>' +
-    '<dl class="kv"><dt>위치</dt><dd>' + e(o.location) + '</dd>' +
-    (o.hours ? '<dt>응대 시간</dt><dd>' + e(o.hours) + '</dd>' : '') + '</dl>' +
-    '</div>' +
-    '<div class="note"><strong>전화 전에 준비하면 좋아요</strong><p>건물 위치(읍·리), 건축물대장 유무, 철거하려는 부분, 위반건축물인 경우 받은 시정명령서가 있는지 알려 주시면 더 빨리 안내받을 수 있습니다.</p></div>' +
-    '<div class="note note-warn"><strong>관할 확인</strong><p>진건읍 및 퇴계원읍 외 지역의 건물은 해당 읍·면·동 또는 시청 담당부서에 문의하세요.</p></div>' +
+    '<div class="note"><strong>문의 전에 준비하면 좋아요</strong><p>건물 위치(읍·면·동, 리), 건축물대장 유무, 철거하려는 부분, 위반건축물인 경우 받은 시정명령서가 있는지 알려 주시면 더 빨리 안내받을 수 있습니다.</p></div>' +
+    '<div class="note note-warn"><strong>관할 확인</strong><p>남양주시 외 지역의 건물은 해당 시·군·구 담당부서에 문의하세요.</p></div>' +
     (c.deptContacts.length ? '<div><h2 class="list-title">관할별 해체신고 담당부서</h2><ul class="link-list dept-list">' + c.deptContacts.map(function (d) {
       return '<li><div class="dept-row"><span><strong>' + e(d.area) + '</strong><span>' + e(d.dept) + (d.duty ? ' · ' + e(d.duty) : '') + '</span></span><b class="dept-tel">' + e(d.phone) + '</b></div></li>';
     }).join('') + '</ul></div>' : '') +
@@ -3866,7 +3885,7 @@ function renderContact() {
         (l.phone ? ' · 문의 ' + e(l.phone) : '') + '</span></span>' + HC.ui.ICONS.chev + '</a></li>';
     }).join('') + '</ul></div>';
 
-  document.getElementById('telCopy').addEventListener('click', function () {
+  if (o.phone) document.getElementById('telCopy').addEventListener('click', function () {
     HC.ui.copy(o.phone, document.getElementById('telCopyMsg'));
   });
 }
@@ -3956,6 +3975,14 @@ HC.upcoming = {
         { p: 'AI의 도움을 받아 정리한 내용은 담당부서가 법령 원문과 대조해 확인합니다. 확인을 마치지 못한 기준은 자가진단의 자동 판정에 쓰지 않고 "추가 확인 필요"로 안내합니다.' },
         { p: '법령 개정 등으로 실제와 다를 수 있으니, 신청 전에는 꼭 담당부서에 확인하세요.' }
       ]],
+      ['AI를 쓰지 않고 이용할 수 있나요?', [
+        { p: '네. AI 상담을 쓰지 않아도 자가진단·신청 절차·제출서류·자주 묻는 질문 화면에서 같은 안내를 모두 볼 수 있습니다. AI 상담 화면 위쪽의 「AI 없이 찾아보기」에서 언제든 바꿀 수 있습니다.' },
+        { p: '사람에게 직접 묻고 싶으면 「담당부서 문의」 화면의 경로를 이용하세요.' }
+      ]],
+      ['안내가 잘못되었거나 불편을 겪으셨나요?', [
+        { p: '잘못된 안내를 알리는 일과, 행정기관의 결정에 이의를 제기하는 일은 서로 다른 절차입니다.' },
+        { ul: ['안내 내용의 오류·불편 알리기: 남양주시청 누리집 또는 국민신문고(아래 링크)로 알려 주세요. 이 페이지에는 의견을 받는 기능이 없으며, 입력한 내용은 저장되지 않습니다.', '행정기관의 결정에 대한 이의: 이 서비스는 신고 수리·허가 같은 결정을 하지 않습니다. 실제 결정에 이의가 있으면 결정 통지서에 적힌 절차와 기한에 따라 해당 행정기관에 신청하세요.'] }
+      ]],
       ['내 정보는 어떻게 되나요?', [
         { ul: ['회원가입이나 본인인증이 필요 없습니다.', '입력한 내용은 지금 쓰는 휴대폰·PC 화면 안에서만 쓰이며, 외부로 전송되지 않습니다(담당자가 AI 모델을 직접 연결한 경우에만 질문과 근거가 그 모델로 전송됩니다).', '서류 체크 상태는 창을 닫으면 지워집니다.', '신분증·인감증명서 등 개인정보가 담긴 서류는 이 페이지에 올리지 마세요.'] }
       ]],
@@ -3963,10 +3990,11 @@ HC.upcoming = {
         { p: '이 페이지는 신청 전에 참고하는 사전 안내입니다. 해체 신고 수리나 허가 여부는 관할 행정기관이 결정합니다.' }
       ]],
       ['왜 AI 활용 사실을 알리나요?', [
-        { p: '시민이 이용하는 행정서비스가 AI를 활용한 것인지 알 수 있도록 하기 위해서입니다. 남양주시에서도 공공 인공지능 행정서비스에 AI 활용 사실을 표시하도록 하는 조례안이 발의되어 논의 중입니다.' }
+        { p: '시민이 이용하는 행정서비스가 AI를 활용한 것인지 알 수 있도록 하기 위해서입니다. 남양주시에서도 공공 인공지능 행정서비스에 AI 활용 사실을 표시하도록 하는 조례안이 발의되어 논의 중입니다.' },
+        { p: 'AI 활용 사실 알림, AI 없이 이용하는 경로, 답변의 근거 표시, 오류를 알리는 경로는 「공공 AI 서비스 UI/UX 가이드라인」(2026. 11. 20. 보완본)을 참고해 구성했습니다.' }
       ]]
     ],
-    links: []
+    links: [{ name: '남양주시청 누리집', url: 'https://www.nyj.go.kr' }, { name: '국민신문고', url: 'https://www.epeople.go.kr' }]
   },
   estimate: {
     title: '철거공사 견적 준비',
@@ -4037,8 +4065,8 @@ function renderFooter() {
     '이 화면은 일반적인 행정절차의 이해를 돕기 위한 참고자료이며 행정기관의 공식 판단을 대신하지 않습니다. 실제 신고 수리·허가는 관할 행정기관이 결정하므로, 신청 전에 담당부서에 꼭 문의하세요. 입력한 정보는 외부로 전송되지 않습니다.</p>' +
     '<p class="ai-foot"><span class="ai-mark" aria-hidden="true">AI</span>이 안내 페이지는 AI를 활용해 만들었으며, 담당부서가 내용을 확인합니다. <a href="#ai">AI 활용 안내</a></p>' +
     '<details><summary>기관 정보 · 관련 법령</summary><dl>' +
-    '<dt>시범운영 부서</dt><dd>' + e(c.pilot ? c.pilot.dept : o.org) + '</dd>' +
-    '<dt>문의</dt><dd>' + e(o.org) + ' ' + e(o.dept) + ' · ' + HC.ui.tel(o.phone) + '</dd>' +
+    '<dt>운영 기관</dt><dd>' + e(o.org) + (c.officialApproved ? '' : ' (시범운영)') + '</dd>' +
+    '<dt>문의</dt><dd>' + (o.phone ? e(o.org) + ' ' + e(o.dept) + ' · ' + HC.ui.tel(o.phone) : e(o.guide) + ' · <a href="#contact">문의·신청 경로 보기</a>') + '</dd>' +
     '<dt>관련 법령</dt><dd>' + HC.ui.link('https://www.law.go.kr/법령/건축물관리법', '건축물관리법') + ', ' +
     HC.ui.link('https://www.law.go.kr/법령/건설산업기본법', '건설산업기본법') + ', ' +
     HC.ui.link('https://www.law.go.kr/법령/산업안전보건법', '산업안전보건법') + '</dd>' +
@@ -4059,7 +4087,7 @@ function renderFooter() {
 HC.router = (function () {
   var routes = ['home', 'diagnosis', 'procedure', 'checklist', 'faq', 'contact', 'ask', 'restoration'];
   var upcomingKeys = ['architect', 'asbestos', 'estimate', 'ai'];
-  var titles = { home: '진건⁠·⁠퇴계원행정복지센터 도시건축과', diagnosis: '자가진단', procedure: '신청 절차', checklist: '제출서류', faq: '자주 묻는 질문', contact: '담당부서 문의', ask: 'AI 상담', restoration: '위반건축물 유형으로 보기' };
+  var titles = { home: '경기도 남양주시', diagnosis: '자가진단', procedure: '신청 절차', checklist: '제출서류', faq: '자주 묻는 질문', contact: '담당부서 문의', ask: 'AI 상담', restoration: '위반건축물 유형으로 보기' };
   var first = true;
 
   function show() {
