@@ -1,0 +1,19 @@
+
+@media print {
+/* 인쇄용(PC 브라우저 메뉴에서 인쇄할 때만 적용) */
+
+body { font-size: 11pt; background: #fff; color: #000; }
+.skip-link, .topbar, .tabbar, .action-col, .wiz, #wizStart, .search, .toggle { display: none !important; }
+.view[hidden] { display: none !important; }
+main { padding: 0; }
+details > *:not(summary) { display: block !important; }
+.doc, .sec, .tl-card, .acc, .verdict { break-inside: avoid; }
+.print-only { display: block !important; }
+.ph-noprint, .ph-steps { display: none !important; }
+.rs-printall { display: block !important; } .rs-stage { max-height: none !important; overflow: visible !important; } .rs-zoom { width: 100% !important; }
+.rs-detail, .rs-cmp figure { break-inside: avoid; }
+
+/* 남양주 현장 사례: 세 그림과 설명을 함께 인쇄 */
+.nj-row { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 8px; } .nj-row-h { display: block !important; } .nj-toggle, .nj-pick, .nj-parts { display: none !important; } .nj-fig, #njDetail { break-inside: avoid; } .nj-one .nj-pic { max-width: 110mm; }
+
+}
