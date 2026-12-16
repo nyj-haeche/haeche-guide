@@ -21,7 +21,7 @@ HC.ask = (function () {
   var MIN_SCORE = 2.2;        // 이보다 낮으면 "자료에서 찾지 못함"(평가 데이터셋으로 조정)
   var MIN_COVER = 0.15;       // 질문 핵심어 중 근거에 들어 있어야 하는 비율
   // 이 서비스가 답할 수 있는 주제의 핵심어(하나도 없으면 안내 범위 밖 질문으로 보고 답변 보류)
-  var DOMAIN = /(건설|등록증|증빙|건축|건물|해체|철거|신고|허가|석면|서류|위임|대리|인감|신분증|견적|공사|시공|업체|대장|등기|수수료|처리기간|위반|무단|증축|시정|이행강제금|건축사|기술사|계획서|사진|멸실|착공|완료|소유|면적|층수|높이|도로|폐기물|비용|절차|접수|신청|민원|담당|양식|서식|설계|내역|1,?500)/;
+  var DOMAIN = /(매매|계약서|건설|등록증|증빙|건축|건물|해체|철거|신고|허가|석면|서류|위임|대리|인감|신분증|견적|공사|시공|업체|대장|등기|수수료|처리기간|위반|무단|증축|시정|이행강제금|건축사|기술사|계획서|사진|멸실|착공|완료|소유|면적|층수|높이|도로|폐기물|비용|절차|접수|신청|민원|담당|양식|서식|설계|내역|1,?500)/;
 
   /* ── 1. 지식베이스 ─────────────────────────────────────── */
   function clean(s) { return String(s || '').replace(/⁠/g, '').replace(/\s+/g, ' ').trim(); }
@@ -245,6 +245,22 @@ HC.ask = (function () {
   }
 
   /* 질문 하나 처리: 검사 → 검색 → 답변(→ 검증) */
+  /**
+   * 답을 찾지 못했을 때 보여 줄 질문 3개(2026-12-16 추가).
+   * - 질문과 조금이라도 겹치는 「자주 묻는 질문」을 먼저 고르고, 모자라면 예시 질문으로 채웁니다.
+   * - related 가 거짓이면 겹치는 것이 하나도 없다는 뜻이라, 화면 문구를 "이런 질문은 답할 수 있어요"로 바꿉니다.
+   */
+  function suggest(q, inDomain) {
+    var out = [], related = false;
+    // 해체신고와 관계있는 낱말이 하나도 없는 질문은 겹침 점수를 믿을 수 없어 비슷한 질문을 고르지 않습니다(엉뚱한 추천 방지).
+    if (inDomain) search(q, 40).forEach(function (h) {       // 어느 정도 겹치는 것만(답을 낼 때와 같은 기준), 그리고 눌렀을 때 실제로 답이 나오는 질문만
+      if (out.length < 3 && h.chunk.kind === '자주 묻는 질문' && h.score >= MIN_SCORE && h.cover >= MIN_COVER && DOMAIN.test(h.chunk.title) && out.indexOf(h.chunk.title) < 0) out.push(h.chunk.title);
+    });
+    related = out.length > 0;
+    EXAMPLES.forEach(function (x) { if (out.length < 3 && out.indexOf(x) < 0) out.push(x); });
+    return { related: related, items: out };
+  }
+
   function run(raw, opts) {
     opts = opts || {};
     var chk = check(raw);
@@ -254,11 +270,11 @@ HC.ask = (function () {
       return Promise.resolve(base);
     }
     var sq = chk.q.replace(/\[가림\]/g, ' ');
-    if (!DOMAIN.test(sq)) { base.status = 'nodata'; return Promise.resolve(base); }
+    if (!DOMAIN.test(sq)) { base.status = 'nodata'; base.outOfScope = true; base.suggest = suggest(sq, false); return Promise.resolve(base); }
     var hits = search(sq, TOP_K);
     base.hits = hits;
     var top = hits[0];
-    if (!top || top.score < MIN_SCORE || top.cover < MIN_COVER) { base.status = 'nodata'; return Promise.resolve(base); }
+    if (!top || top.score < MIN_SCORE || top.cover < MIN_COVER) { base.status = 'nodata'; base.suggest = suggest(sq, true); return Promise.resolve(base); }
     var useLlm = opts.provider === 'openai' && opts.cfg && opts.cfg.baseUrl && opts.cfg.model;
     var p = useLlm ? providers.openai.answer(chk.q, hits, opts.cfg, opts.fetch) : providers.offline.answer(chk.q, hits);
     return p.then(function (a) {
@@ -326,6 +342,10 @@ HC.ask = (function () {
       var b = ev.target.closest('[data-ex]'); if (!b) return;
       $('askInput').value = b.getAttribute('data-ex'); submit();
     });
+    $('askOut').addEventListener('click', function (ev) {      // 답을 찾지 못했을 때 보여 준 질문을 누른 경우
+      var b = ev.target.closest('.ask-sg [data-ex]'); if (!b) return;
+      $('askInput').value = b.getAttribute('data-ex'); submit();
+    });
     $('askForm').addEventListener('submit', function (ev) { ev.preventDefault(); submit(); });
     $('askInput').addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); submit(); } });
 
@@ -337,7 +357,7 @@ HC.ask = (function () {
       run(q, { provider: cfg.provider, cfg: cfg }).then(function (r) {
         out.innerHTML = view(r);
         btn.disabled = false; btn.textContent = '물어보기';
-        var h = out.querySelector('.ask-ans'); if (h) h.focus({ preventScroll: false });
+        var h = out.querySelector('.ask-ans') || out.querySelector('.ask-sg .chip-btn'); if (h) h.focus({ preventScroll: false });
       });
     }
   }
@@ -349,7 +369,10 @@ HC.ask = (function () {
     if (r.status === 'blocked') return '<div class="note note-warn"><strong>답변할 수 없는 요청입니다</strong><p>건축물 해체신고와 관련된 질문만 답할 수 있습니다. 안내 규칙을 바꾸거나 무시하라는 요청은 처리하지 않습니다.</p></div>';
     if (r.status === 'nodata') {
       return (notes ? '<ul class="ask-notes">' + notes + '</ul>' : '') +
-        '<div class="note note-warn"><strong>안내 자료에서 찾지 못했습니다</strong><p>정확하지 않은 답을 드리지 않기 위해 답변을 보류합니다. 질문을 바꿔 보시거나 아래 「AI 없이 찾아보기」를 이용해 주세요. 그래도 풀리지 않으면 <a href="#contact">담당부서 문의 안내</a>를 확인하세요.</p></div>';
+        '<div class="note note-warn ask-none"><strong>' + (r.outOfScope ? '건축물 해체 신고와 관련된 질문에만 답합니다' : '안내 자료에서 찾지 못했습니다') + '</strong><p>' +
+        (r.outOfScope ? '이 상담은 건축물 해체(철거) 신고·허가에 관한 질문에만 답할 수 있습니다. 해체 신고에 관한 질문인데 이 안내가 나왔다면 「해체」, 「철거」, 「신고」 같은 낱말을 넣어 다시 물어봐 주세요. ' : '이 상담은 건축물 해체 신고와 관련된 질문에만 답하며, 정확하지 않은 답을 드리지 않기 위해 답변을 보류합니다. ') + '질문을 바꿔 보시거나 아래 「AI 없이 찾아보기」를 이용해 주세요. 그래도 풀리지 않으면 <a href="#contact">담당부서 문의 안내</a>를 확인하세요.</p></div>' +
+        (r.suggest && r.suggest.items.length ? '<section class="ask-sg" aria-labelledby="askSgH"><h3 class="ask-h" id="askSgH">' + (r.suggest.related ? '혹시 이런 질문인가요?' : '이런 질문은 답할 수 있어요') + '</h3>' +
+          '<p class="small muted">눌러서 바로 물어볼 수 있습니다.</p><ul class="ask-sg-list">' + r.suggest.items.map(function (x) { return '<li><button type="button" class="chip-btn" data-ex="' + e(x) + '">' + e(x) + '</button></li>'; }).join('') + '</ul></section>' : '');
     }
     var a = r.answer;
     html += (notes ? '<ul class="ask-notes">' + notes + '</ul>' : '');
