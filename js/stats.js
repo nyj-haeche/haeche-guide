@@ -54,6 +54,7 @@
     }
     var id = t.id || '', names = { wizBegin: '자가진단/시작', resultCopy: '자가진단/결과복사', resultRestart: '자가진단/처음부터다시', resultEdit: '자가진단/답고치기', goChecklist: '자가진단/제출서류로', askBtn: 'AI상담/질문', njPrint: '인쇄' };
     if (names[id]) return ev(names[id]);
+    if (t.matches('.ask-sg [data-ex]')) return ev('AI상담/추천질문누름');
     if (t.matches('.rs-card')) return ev('유형안내/유형열기');
     if (t.matches('.rs-refs-btn')) return ev('유형안내/자료출처');
     if (t.matches('.nj-cat')) return ev('현장사례/열기');
@@ -71,8 +72,8 @@
   });
   /* 4) AI 상담: 답을 찾았는지 여부만 */
   watch('askRoot', function () {
-    var r = document.getElementById('askRoot'), a = r && r.querySelector('.ask-ans'), none = r && /안내 자료에서 찾지 못했습니다/.test(r.textContent || '');
-    if (a && !a.__counted) { a.__counted = 1; ev('AI상담/답변표시'); } else if (none && !r.__noneAt) { r.__noneAt = 1; ev('AI상담/답을찾지못함'); setTimeout(function () { r.__noneAt = 0; }, 1500); }
+    var r = document.getElementById('askRoot'), a = r && r.querySelector('.ask-ans'), none = r && r.querySelector('.ask-none'), scope = none && /관련된 질문에만 답합니다/.test(none.querySelector('strong').textContent);
+    if (a && !a.__counted) { a.__counted = 1; ev('AI상담/답변표시'); } else if (none && !r.__noneAt) { r.__noneAt = 1; ev(scope ? 'AI상담/범위밖질문' : 'AI상담/답을찾지못함'); setTimeout(function () { r.__noneAt = 0; }, 1500); }
   });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', enter); else enter();
