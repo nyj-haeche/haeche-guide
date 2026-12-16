@@ -672,3 +672,8 @@ a.proto-chip { text-decoration: none; }
 .ask-caution { margin: 8px 0 0; color: var(--warn-ink); }
 .ask-caution .ai-mark, .ask-mode .ai-mark { margin-right: 6px; vertical-align: 1px; }
 
+
+/* AI 상담: 답을 찾지 못했을 때 보여 주는 질문(2026-12-16) */
+.ask-sg { margin-top: 14px; }
+.ask-sg-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.ask-sg-list .chip-btn { width: 100%; text-align: left; border-radius: 12px; padding: 10px 14px; min-height: 44px; }
